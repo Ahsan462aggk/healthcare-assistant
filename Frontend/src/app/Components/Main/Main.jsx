@@ -12,7 +12,7 @@ export default function Main() {
   const handleQuestionSubmit = async (question) => {
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8000/query', { messages: question });
+      const response = await axios.post('https://ahsan462agk-myhealthcare-ai-assistant.hf.space/query', { messages: question });
       setAiResponse({ output: response.data.response });
       // Auto-scroll to the AI response section
       aiResponseRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BiLoaderAlt } from 'react-icons/bi';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css'; // Ensure this is imported
+import 'react-toastify/dist/ReactToastify.css';
 
 export default function QuestionForm({ onSubmit, loading }) {
   const [question, setQuestion] = useState('');
@@ -13,8 +13,9 @@ export default function QuestionForm({ onSubmit, loading }) {
       return;
     }
     try {
-      await onSubmit(question); // Assuming onSubmit handles API response and success
-    } catch (error) {
+      await onSubmit(question);
+    } catch { 
+      // Removed '(error)' here because it was defined but never used
       toast.error('Something went wrong. Please try again.', {
         position: 'top-right',
       });
